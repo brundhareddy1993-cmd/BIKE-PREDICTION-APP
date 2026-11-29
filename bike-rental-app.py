@@ -24,29 +24,36 @@ st.write('Select the conditions below to generate a prediction.')
 
 # Numerical / Continuous Inputs (Adjust or add any remaining features from X_train)
 col1, col2, col3 = st.columns(3)
+
 with col1:
-    hr = int(st.number_input('Hour of Day (0-23)', min_value=0, max_value=23, value=12))
-    temp = st.number_input('User Feeling Temperature', value=20.0)
+    season = st.selectbox('Season', options=['Springer', 'Summer', 'Winter'])  # (Add 'Fall' if your model has it)
+    year = st.selectbox('Year', options=[2011, 2012])  # Assuming model trained on these years
+    month = st.selectbox('Month', options=list(range(1, 13)))  # 1 to 12
     
 with col2:
-    humidity = st.number_input('Humidity', value=50.0)
-    windspeed = st.number_input('Windspeed', value=10.0)
-with col3:
-    year = st.selectbox('Year', options=[2011, 2012])  # Assuming model trained on these years
-    workingday = st.selectbox('Working Day', options=['No', 'Yes'])  # Assuming model trained on these categories
-    
+    hr = int(st.number_input('Hour of Day (0-23)', min_value=0, max_value=23, value=12))
+    holiday = st.selectbox('Holiday', options=['No', 'Yes'])
 
-# Categorical Inputs
-season = st.selectbox('Season', options=['Springer', 'Summer', 'Winter'])  # (Add 'Fall' if your model has it)
-month = st.selectbox('Month', options=list(range(1, 13)))  # 1 to 12
-mnth_num = float(month)  # Store the numeric month for cyclical encoding
-holiday = st.selectbox('Holiday', options=['No', 'Yes'])
-weekday = st.selectbox(
+with col3:
+    weekday = st.selectbox(
     'Weekday',
     options=["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     
 )
-weather = st.selectbox('Weather Condition', options=['Clear / Partly Cloudy', 'Mist', 'Light Snow', 'Heavy Rain'])
+    workingday = st.selectbox('Working Day', options=['No', 'Yes'])  # Assuming model trained on these categories
+    weather = st.selectbox('Weather Condition', options=['Clear / Partly Cloudy', 'Mist', 'Light Snow', 'Heavy Rain'])    
+
+mnth_num = float(month)  # Store the numeric month for cyclical encoding
+
+temp = st.number_input('User Feeling Temperature', value=20.0)
+humidity = st.number_input('Humidity', value=50.0)
+windspeed = st.number_input('Windspeed', value=10.0)
+
+    
+# Categorical Inputs
+
+
+
 print(type(weekday))
 print("The selected weekday is ")
 print(weekday)
@@ -66,7 +73,7 @@ feature_names = [
 if st.button('Predict'):
     # Combine all features into a single dictionary
 
-    st.write("atemp:", float(temp)/50.0, "hum:", humidity/100.0, "windspeed:", float(windspeed)/67.0, "holiday_Yes:", holiday, "yr_2012:", year, "season:", season, "weathersit:", weather, "workingday:", workingday, "weekday:", weekday, "hr:", hr, "mnth:", mnth_num)
+    st.write("atemp:", float(temp)/50.0, ",hum:", humidity/100.0, ",windspeed:", float(windspeed)/67.0, ",holiday_Yes:", holiday, ",yr_2012:", year, ",season:", season, ",weathersit:", weather, ",workingday:", workingday, ",weekday:", weekday, ",hr:", hr, ",mnth:", mnth_num)
     # --- 3. ONE-HOT ENCODING LOGIC (Setting chosen to 1, others to 0) ---
 
     #year encoding:
