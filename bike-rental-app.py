@@ -26,7 +26,8 @@ st.write('Select the conditions below to generate a prediction.')
 col1, col2, col3 = st.columns(3)
 with col1:
     hr = int(st.number_input('Hour of Day (0-23)', min_value=0, max_value=23, value=12))
-    temp = st.number_input('Temperature', value=20.0)
+    temp = st.number_input('User Feeling Temperature', value=20.0)
+    
 with col2:
     humidity = st.number_input('Humidity', value=50.0)
     windspeed = st.number_input('Windspeed', value=10.0)
@@ -65,7 +66,7 @@ feature_names = [
 if st.button('Predict'):
     # Combine all features into a single dictionary
 
-
+    st.write("atemp:", float(temp)/50.0, "hum:", humidity/100.0, "windspeed:", float(windspeed)/67.0, "holiday_Yes:", holiday, "yr_2012:", year, "season:", season, "weathersit:", weather, "workingday:", workingday, "weekday:", weekday, "hr:", hr, "mnth:", mnth_num)
     # --- 3. ONE-HOT ENCODING LOGIC (Setting chosen to 1, others to 0) ---
 
     #year encoding:
@@ -118,9 +119,9 @@ if st.button('Predict'):
 
     input_dict = {
        
-        'atemp': int(temp),
-        'hum': humidity,
-        'windspeed': windspeed,
+        'atemp': float(temp)/50.0,
+        'hum': humidity/100.0,
+        'windspeed': float(windspeed)/67.0,
         'holiday_Yes': holiday_Yes,
         'yr_2012': year_2012,
         'season_springer': season_springer,
@@ -139,7 +140,7 @@ if st.button('Predict'):
         'mnth_cos': mnth_cos,   
         'is_weekend': is_weekend,
     }
-
+    #st.write("input_dict:", input_dict)
     print(input_dict)
     input_df = pd.DataFrame([input_dict])
     print("The input dataframe is ")
