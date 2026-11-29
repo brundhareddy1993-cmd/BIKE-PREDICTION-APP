@@ -26,7 +26,7 @@ st.write('Select the conditions below to generate a prediction.')
 col1, col2, col3 = st.columns(3)
 
 with col1:
-    season = st.selectbox('Season', options=['Springer', 'Summer', 'Winter'])  # (Add 'Fall' if your model has it)
+    season = st.selectbox('Season', options=['Springer', 'Summer', 'Winter', 'Fall'])  # (Add 'Fall' if your model has it)
     year = st.selectbox('Year', options=[2011, 2012])  # Assuming model trained on these years
     month = st.selectbox('Month', options=list(range(1, 13)))  # 1 to 12
     
